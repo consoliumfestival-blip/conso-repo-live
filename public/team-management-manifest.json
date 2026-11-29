@@ -1,0 +1,21 @@
+{
+  "id": "/team-management-app",
+  "name": "Consolium Team Management",
+  "short_name": "Team Management",
+  "description": "Team leader account management for Consolium festival administrators.",
+  "start_url": "/team-leaders?installedPortal=team-management",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/brand/consolium-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    { "src": "/brand/consolium-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/consolium-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

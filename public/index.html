@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>%WEB_TITLE%</title>
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Consolium" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon-180.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/brand/apple-touch-icon-167.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/brand/apple-touch-icon-152.png" />
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+    <script src="/festival-curtain.js?v=20261128j"></script>
+    <style>
+      #portal-bootstrap-loader { display: none; }
+      html[data-public-candidate],
+      html[data-public-candidate] body { background: #FAFBFD !important; }
+      html[data-public-candidate] #portal-bootstrap-loader { display: none !important; }
+      html[data-private-loading] body { background: #FFFEF9 !important; }
+      html[data-private-loading] #portal-bootstrap-loader {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+        background: #FFFEF9;
+      }
+      .bootstrap-logo { position: relative; width: 134px; height: 133px; }
+      .bootstrap-logo img {
+        position: absolute;
+        opacity: 0;
+        animation: portal-wave 2s linear infinite;
+      }
+      @keyframes portal-wave {
+        0% { opacity: 0; transform: translateY(9px); }
+        11%, 75% { opacity: 1; transform: translateY(0); }
+        97%, 100% { opacity: 0; transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bootstrap-logo img { animation: none; opacity: 1; }
+      }
+    </style>
+    <script>
+      (function () {
+        var path = location.pathname;
+        if (/^\/candidate(\/|$)/.test(path)) {
+          document.documentElement.setAttribute('data-public-candidate', '');
+          var candManifestLink = document.createElement('link');
+          candManifestLink.id = 'candidate-portal-manifest';
+          candManifestLink.rel = 'manifest';
+          candManifestLink.href = '/candidate-manifest.json';
+          document.head.appendChild(candManifestLink);
+
+          window.addEventListener('beforeinstallprompt', function (event) {
+            event.preventDefault();
+            window.__candidatePortalInstallEvent = event;
+            window.dispatchEvent(new Event('candidateportalinstallavailable'));
+          });
+
+          window.addEventListener('appinstalled', function () {
+            try { localStorage.setItem('conso_candidate_app_installed_v1', '1'); } catch (_) {}
+            window.__candidatePortalInstallEvent = null;
+          });
+
+          if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+              navigator.serviceWorker.register('/sw.js', { scope: '/candidate/' }).catch(function () {});
+            }, { once: true });
+          }
+          return;
+        }
+        if (/^\/candidate-search(\/|$)/.test(path)) {
+          document.documentElement.setAttribute('data-public-candidate', '');
+          return;
+        }
+        if (path === '/' || /^\/(leaderboard|participant-result|unavailable)(\/|$)/.test(path)) return;
+        document.documentElement.setAttribute('data-private-loading', '');
+
+        var isTeamRoute = function () {
+          return location.pathname === '/team' || location.pathname.indexOf('/team/') === 0;
+        };
+        var isTeamManagementRoute = function () {
+          return location.pathname === '/team-leaders';
+        };
+        var isStageRoute = function () {
+          return location.pathname.indexOf('/stage-management/venue/') === 0;
+        };
+        var isStandalonePwa = function () {
+          return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+            || navigator.standalone === true;
+        };
+        var standaloneMode = isStandalonePwa();
+        var requestedPortalMode = new URLSearchParams(location.search).get('installedPortal');
+        var validPortalModes = ['main', 'team-management', 'team-leader'];
+        if (standaloneMode) {
+          try {
+            if (validPortalModes.indexOf(requestedPortalMode) >= 0) {
+              sessionStorage.setItem('ssf_installed_portal_mode', requestedPortalMode);
+            }
+            window.__installedPortalMode = validPortalModes.indexOf(requestedPortalMode) >= 0
+              ? requestedPortalMode
+              : sessionStorage.getItem('ssf_installed_portal_mode');
+          } catch (_) {
+            window.__installedPortalMode = validPortalModes.indexOf(requestedPortalMode) >= 0
+              ? requestedPortalMode
+              : null;
+          }
+        }
+        var manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = isTeamRoute()
+          ? '/team-manifest.json'
+          : isTeamManagementRoute() ? '/team-management-manifest.json'
+          : isStageRoute() ? '/portal-manifest?portal=stage&identity=' + encodeURIComponent(location.pathname.split('/')[3] || '') : '/manifest.json';
+        document.head.appendChild(manifestLink);
+
+        window.addEventListener('beforeinstallprompt', function (event) {
+          if (isTeamRoute()) {
+            event.preventDefault();
+            window.__teamPortalInstallEvent = event;
+            window.dispatchEvent(new Event('teamportalinstallavailable'));
+            return;
+          }
+          if (isTeamManagementRoute()) {
+            event.preventDefault();
+            window.__teamManagementInstallEvent = event;
+            window.dispatchEvent(new Event('teammanagementinstallavailable'));
+            return;
+          }
+          if (location.pathname === '/judge' || location.pathname.indexOf('/judge/') === 0
+            || location.pathname.indexOf('/announcer/') === 0) return;
+          event.preventDefault();
+          window.__mainPortalInstallEvent = event;
+          window.dispatchEvent(new Event('mainportalinstallavailable'));
+        });
+
+        if (!isTeamRoute()) return;
+
+        var viewport = document.querySelector('meta[name="viewport"]');
+        if (viewport) {
+          viewport.dataset.teamPortalPreviousContent = viewport.content;
+          viewport.content = 'width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover';
+          viewport.dataset.teamPortalBootstrap = 'true';
+        }
+        document.documentElement.dataset.teamPortalPreviousBackground = document.documentElement.style.backgroundColor;
+        document.documentElement.style.backgroundColor = '#F4F5F6';
+        document.documentElement.dataset.teamPortalBootstrap = 'true';
+
+        var applyTeamThemeColor = function () {
+          var themeColors = document.querySelectorAll('meta[name="theme-color"]');
+          if (themeColors.length === 0) {
+            var themeColor = document.createElement('meta');
+            themeColor.name = 'theme-color';
+            themeColor.dataset.teamPortalCreated = 'true';
+            themeColors = [themeColor];
+            document.head.appendChild(themeColor);
+          }
+          themeColors.forEach(function (themeColor) {
+            if (!Object.prototype.hasOwnProperty.call(themeColor.dataset, 'teamPortalPreviousColor')) {
+              themeColor.dataset.teamPortalPreviousColor = themeColor.content;
+            }
+            themeColor.content = '#1D1B19';
+            themeColor.dataset.teamPortalBootstrap = 'true';
+          });
+        };
+        applyTeamThemeColor();
+        var headObserver = new MutationObserver(applyTeamThemeColor);
+        headObserver.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ['name'] });
+        document.addEventListener('DOMContentLoaded', function () {
+          applyTeamThemeColor();
+          headObserver.disconnect();
+        }, { once: true });
+
+      })();
+    </script>
+  </head>
+
+  <body style="background-color: #050505;">
+    <div id="portal-bootstrap-loader" role="status" aria-label="Loading">
+      <div class="bootstrap-logo">
+        <img alt="" src="/ayatic-loader/wave-1.webp" style="left:0%;top:7.669173%;width:34.776119%;height:92.330827%;animation-delay:0ms" />
+        <img alt="" src="/ayatic-loader/wave-2.webp" style="left:18.059701%;top:0.150376%;width:31.641791%;height:99.849624%;animation-delay:220ms" />
+        <img alt="" src="/ayatic-loader/wave-3.webp" style="left:34.776119%;top:0%;width:37.462687%;height:99.849624%;animation-delay:440ms" />
+        <img alt="" src="/ayatic-loader/wave-4.webp" style="left:51.343284%;top:5.714286%;width:40.746269%;height:94.135338%;animation-delay:660ms" />
+        <img alt="" src="/ayatic-loader/wave-5.webp" style="left:66.119403%;top:24.210526%;width:33.880597%;height:75.789474%;animation-delay:880ms" />
+      </div>
+    </div>
+    <script>
+      if (location.pathname === '/team' || location.pathname.indexOf('/team/') === 0) {
+        document.body.dataset.teamPortalPreviousBackground = document.body.style.backgroundColor;
+        document.body.style.backgroundColor = '#F4F5F6';
+        document.body.dataset.teamPortalBootstrap = 'true';
+      }
+    </script>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  </body>
+</html>
+

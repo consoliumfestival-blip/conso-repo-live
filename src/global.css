@@ -1,0 +1,359 @@
+/* @import "@fontsource-variable/inter"; */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+}
+
+/* Bundled UI typography; legacy faces remain available to exports/designs. */
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 100 400; font-display: swap; src: url('/fonts/Outfit_400Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/Outfit_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/Outfit_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 700 900; font-display: swap; src: url('/fonts/Outfit_700Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_400Regular'; font-style: normal; font-weight: 100 400; font-display: swap; src: url('/fonts/Outfit_400Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_400Regular'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/Outfit_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_400Regular'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/Outfit_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_400Regular'; font-style: normal; font-weight: 700 900; font-display: swap; src: url('/fonts/Outfit_700Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_500Medium'; font-style: normal; font-weight: 100 400; font-display: swap; src: url('/fonts/Outfit_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_500Medium'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/Outfit_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_500Medium'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/Outfit_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_500Medium'; font-style: normal; font-weight: 700 900; font-display: swap; src: url('/fonts/Outfit_700Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_600SemiBold'; font-style: normal; font-weight: 100 400; font-display: swap; src: url('/fonts/Outfit_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_600SemiBold'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/Outfit_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_600SemiBold'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/Outfit_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_600SemiBold'; font-style: normal; font-weight: 700 900; font-display: swap; src: url('/fonts/Outfit_700Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_700Bold'; font-style: normal; font-weight: 100 400; font-display: swap; src: url('/fonts/Outfit_700Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_700Bold'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/Outfit_500Medium.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_700Bold'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/Outfit_600SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'Outfit_700Bold'; font-style: normal; font-weight: 700 900; font-display: swap; src: url('/fonts/Outfit_700Bold.ttf') format('truetype'); }
+
+/* React Native Web otherwise gives unstyled Text its own system font. */
+[class*="css-text-"]:not([class*="font-"]), [class*="css-textinput-"]:not([class*="font-"]) { font-family: 'Outfit', 'Noto Sans Malayalam', sans-serif; }
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins_400Regular';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/poppins-400-regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Poppins_500Medium';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/poppins-500-medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Poppins_600SemiBold';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/poppins-600-semibold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Poppins_700Bold';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-700-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Poppins_900Black';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('/fonts/poppins-900-black.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Montserrat_300Light';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/montserrat-300-light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Montserrat_700Bold';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/montserrat-700-bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'CooperBlack';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cooper-black-std.otf') format('opentype');
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+}
+
+html, body, #root, #__next {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #011635;
+  font-family: 'Outfit', 'Noto Sans Malayalam', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.poster-studio :focus-visible {
+  outline: 2px solid var(--ps-focus) !important;
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbars for Web */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 118, 110, 0.62);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.welcome-card, .metric-card, .action-card {
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.015) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.panel-card {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.015) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.action-card:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.025) !important;
+}
+
+.metric-card:hover, .welcome-card:hover, .panel-card:hover {
+  transform: none !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.015) !important;
+}
+
+@font-face {
+  font-family: 'Barabara';
+  src: url('/fonts/BARABARA-final.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+
+/* Team Leader portal scrollbars follow the active team accent. */
+html:has(#team-leader-portal, #team-leader-portal-active) ::-webkit-scrollbar-thumb {
+  background: var(--team-portal-scrollbar-color, rgba(236, 94, 39, 0.30)) !important;
+}
+html:has(#team-leader-portal, #team-leader-portal-active) ::-webkit-scrollbar-thumb:hover {
+  background: var(--team-portal-scrollbar-hover, #B84015) !important;
+}
+
+/* Keep portal navigation visible; animate only the changing page content. */
+@keyframes team-portal-page-enter {
+  from { opacity: 0.98; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #team-portal-page-active {
+    animation: team-portal-page-enter 160ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #team-portal-page-active {
+    animation: none !important;
+  }
+}
+
+/* Only Core/Stage own these variables. Public, Team Leader and Judge retain
+   their existing classes and colour fallbacks, including shared components. */
+[data-core-theme-scope] {
+  color: var(--core-text);
+  accent-color: var(--core-primary-text);
+}
+[data-core-theme-scope] .welcome-card,
+[data-core-theme-scope] .metric-card,
+[data-core-theme-scope] .action-card,
+[data-core-theme-scope] .panel-card {
+  box-shadow: 0 2px 8px rgb(var(--core-overlay-rgb) / 0.045) !important;
+  -webkit-backdrop-filter: var(--core-blur, none) !important;
+  backdrop-filter: var(--core-blur, none) !important;
+}
+[data-core-theme-scope] [data-core-glass] {
+  -webkit-backdrop-filter: var(--core-blur, none);
+  backdrop-filter: var(--core-blur, none);
+  box-shadow: inset 0 1px 0 rgb(var(--core-on-primary-rgb) / 0.05), 0 3px 12px rgb(var(--core-overlay-rgb) / 0.045) !important;
+}
+[data-core-theme-scope] [data-core-glass="surface"],
+[data-core-theme-scope] [data-core-glass="sheet"],
+[data-core-theme-scope] [data-core-glass="navigation"] {
+  background-color: rgb(var(--core-surface-rgb) / 0.97) !important;
+}
+[data-core-theme-scope="dark"] [data-core-glass="navigation"] {
+  background-color: rgb(var(--core-sidebar-rgb) / 0.97) !important;
+}
+[data-core-theme-scope] [data-core-glass] [data-core-glass] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-core-theme-scope] input,
+[data-core-theme-scope] select,
+[data-core-theme-scope] textarea {
+  caret-color: var(--core-text);
+}
+[data-core-theme-scope] ::-webkit-scrollbar-thumb {
+  background: rgb(var(--core-text-muted-rgb) / 0.32);
+}
+[data-core-theme-scope] ::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--core-primary-text-rgb) / 0.60);
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-core-theme-scope] { --core-blur: none !important; }
+}
+
+/* Keep every browser print/PDF monochrome, independent of the active UI theme. */
+@media print {
+  @page { background: #fff; }
+  [data-core-theme-scope] {
+    --core-background: #fff !important;
+    --core-background-rgb: 255 255 255 !important;
+    --core-surface: #fff !important;
+    --core-surface-rgb: 255 255 255 !important;
+    --core-surface-muted: #fff !important;
+    --core-surface-muted-rgb: 255 255 255 !important;
+    --core-surface-strong: #fff !important;
+    --core-surface-strong-rgb: 255 255 255 !important;
+    --core-text: #000 !important;
+    --core-text-rgb: 0 0 0 !important;
+    --core-text-muted: #000 !important;
+    --core-text-muted-rgb: 0 0 0 !important;
+    --core-text-subtle: #000 !important;
+    --core-text-subtle-rgb: 0 0 0 !important;
+    --core-border: #000 !important;
+    --core-border-rgb: 0 0 0 !important;
+    --core-border-strong: #000 !important;
+    --core-border-strong-rgb: 0 0 0 !important;
+    --core-primary: #000 !important;
+    --core-primary-rgb: 0 0 0 !important;
+    --core-primary-hover: #000 !important;
+    --core-primary-hover-rgb: 0 0 0 !important;
+    --core-primary-soft: #fff !important;
+    --core-primary-soft-rgb: 255 255 255 !important;
+    --core-on-primary: #000 !important;
+    --core-on-primary-rgb: 0 0 0 !important;
+    --core-sidebar: #fff !important;
+    --core-sidebar-rgb: 255 255 255 !important;
+    --core-sidebar-soft: #fff !important;
+    --core-sidebar-soft-rgb: 255 255 255 !important;
+    --core-sidebar-text: #000 !important;
+    --core-sidebar-text-rgb: 0 0 0 !important;
+    --core-success: #000 !important;
+    --core-success-rgb: 0 0 0 !important;
+    --core-success-soft: #fff !important;
+    --core-success-soft-rgb: 255 255 255 !important;
+    --core-warning: #000 !important;
+    --core-warning-rgb: 0 0 0 !important;
+    --core-warning-soft: #fff !important;
+    --core-warning-soft-rgb: 255 255 255 !important;
+    --core-danger: #000 !important;
+    --core-danger-rgb: 0 0 0 !important;
+    --core-danger-soft: #fff !important;
+    --core-danger-soft-rgb: 255 255 255 !important;
+    --core-info: #000 !important;
+    --core-info-rgb: 0 0 0 !important;
+    --core-info-soft: #fff !important;
+    --core-info-soft-rgb: 255 255 255 !important;
+    --core-overlay: #fff !important;
+    --core-overlay-rgb: 255 255 255 !important;
+    --core-primary-text: #000 !important;
+    --core-primary-text-rgb: 0 0 0 !important;
+    --core-success-action: #000 !important;
+    --core-success-action-rgb: 0 0 0 !important;
+    --core-warning-action: #000 !important;
+    --core-warning-action-rgb: 0 0 0 !important;
+    --core-danger-action: #000 !important;
+    --core-danger-action-rgb: 0 0 0 !important;
+    --core-info-action: #000 !important;
+    --core-info-action-rgb: 0 0 0 !important;
+    --core-blur: none !important;
+  }
+  html, body, body * {
+    color: #000 !important;
+    background-color: #fff !important;
+    border-color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body * { background-image: none !important; }
+  img, svg { filter: grayscale(1) !important; }
+  .print-card { border-color: #000 !important; }
+}
+
+/* Pointer focus should not draw a black browser outline on tablet submenu links. */
+[data-tablet-submenu-link="true"]:focus:not(:focus-visible) { outline: none; }
+[data-tablet-submenu-link="true"]:focus-visible { outline: 2px solid var(--core-primary, #0F766E); outline-offset: -2px; }
+
+/* Fade in only the tablet menu backdrop blur; keep the page free of a dark tint. */
+@keyframes tablet-menu-backdrop-blur-in {
+  from { backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); }
+  to { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+[data-tablet-menu-scrim="true"] {
+  background: transparent !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: tablet-menu-backdrop-blur-in 180ms ease-out both;
+}
